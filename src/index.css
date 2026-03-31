@@ -79,10 +79,17 @@ h1, h2, h3, h4 {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Focus styles */
-input:focus, select:focus, textarea:focus, button:focus-visible {
-  outline: 2px solid #3B82F6;
-  outline-offset: 2px;
+/* Form focus styles: no outline, 1px active border */
+input:focus,
+select:focus,
+textarea:focus,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: #3B82F6;
+  border-width: 1px;
 }
 
 /* Toast animation */

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
-import { Menu, Bell } from 'lucide-react'
+import { Menu, Bell, ChevronDown } from 'lucide-react'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -54,7 +54,10 @@ export default function Header({ session, onLogout, onMenuClick, restockCount = 
         {/* User Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="flex items-center gap-2 rounded-lg p-1.5 hover:bg-white/5 transition-all">
+            <button
+              className="group flex items-center gap-2 rounded-lg p-1.5 hover:bg-white/5 transition-all"
+              aria-label="Open user menu"
+            >
               <Avatar className="h-8 w-8">
                 <AvatarFallback className="text-xs">{getInitials(session?.name)}</AvatarFallback>
               </Avatar>
@@ -62,6 +65,7 @@ export default function Header({ session, onLogout, onMenuClick, restockCount = 
                 <p className="text-sm font-medium text-text-primary">{session?.name}</p>
                 <p className="text-[10px] text-text-muted capitalize">{session?.role}</p>
               </div>
+              <ChevronDown className="hidden sm:block h-4 w-4 text-text-muted transition-transform duration-200 group-data-[state=open]:rotate-180" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">

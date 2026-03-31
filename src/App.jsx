@@ -3,7 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { useStore } from './store/useStore'
 import { useToast } from './hooks/useToast'
 import { initSeedData } from './data/seedData'
-import { ToastProvider } from './components/ui/toast'
+import { ToastContainer } from 'react-toastify'
 import AppLayout from './components/layout/AppLayout'
 import AuthPage from './pages/auth/AuthPage'
 import DashboardPage from './pages/dashboard/DashboardPage'
@@ -31,7 +31,7 @@ export default function App() {
   }, [])
 
   return (
-    <ToastProvider toasts={toast.toasts} removeToast={toast.removeToast}>
+    <>
       <Routes>
         {/* Public */}
         <Route path="/auth" element={
@@ -67,6 +67,15 @@ export default function App() {
         {/* 404 */}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
-    </ToastProvider>
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        newestOnTop
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="dark"
+      />
+    </>
   )
 }

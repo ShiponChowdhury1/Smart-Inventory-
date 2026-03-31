@@ -1,27 +1,39 @@
-import { useState, useCallback } from 'react'
+import { useCallback } from 'react'
+import { toast as notify } from 'react-toastify'
 
-let toastIdCounter = 0
+const DEFAULT_TOAST_OPTIONS = {
+  position: 'top-right',
+  autoClose: 3000,
+  hideProgressBar: false,
+  closeOnClick: true,
+  pauseOnHover: true,
+  draggable: true,
+}
 
 export function useToast() {
-  const [toasts, setToasts] = useState([])
-
   const addToast = useCallback((message, type = 'success', duration = 3000) => {
-    const id = ++toastIdCounter
-    const toast = { id, message, type }
-    setToasts(prev => [...prev, toast])
-    setTimeout(() => {
-      setToasts(prev => prev.filter(t => t.id !== id))
-    }, duration)
-    return id
+    return notify(message, {
+      ...DEFAULT_TOAST_OPTIONS,
+      autoClose: duration,
+      type,
+    })
   }, [])
 
   const removeToast = useCallback((id) => {
-    setToasts(prev => prev.filter(t => t.id !== id))
+    notify.dismiss(id)
   }, [])
 
-  const success = useCallback((message) => addToast(message, 'success'), [addToast])
-  const error = useCallback((message) => addToast(message, 'error'), [addToast])
-  const warning = useCallback((message) => addToast(message, 'warning'), [addToast])
+  const success = useCallback((message) => {
+    return notify.success(message, DEFAULT_TOAST_OPTIONS)
+  }, [])
 
-  return { toasts, addToast, removeToast, success, error, warning }
+  const error = useCallback((message) => {
+    return notify.error(message, DEFAULT_TOAST_OPTIONS)
+  }, [])
+
+  const warning = useCallback((message) => {
+    return notify.warning(message, DEFAULT_TOAST_OPTIONS)
+  }, [])
+
+  return { toasts: [], addToast, removeToast, success, error, warning }
 }

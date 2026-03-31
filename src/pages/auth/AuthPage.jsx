@@ -30,7 +30,10 @@ export default function AuthPage({ store, toast }) {
     setError('')
     const result = store.login(loginEmail, loginPassword)
     if (result.success) {
-      toast.success('Welcome back!')
+      const successMessage = loginEmail.toLowerCase() === 'admin@demo.com'
+        ? 'Logged in as Admin User'
+        : 'Welcome back!'
+      toast.success(successMessage)
       navigate('/dashboard')
     } else {
       setError(result.error)
